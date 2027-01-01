@@ -33,7 +33,38 @@ const seedDatabase = async () => {
       degree: 'Undergraduate',
       duration: 4,
       numberOfSemesters: 8,
-      totalCredits: 160
+      totalCredits: 160,
+      // Ditto R24 template cover / department-page / credit-division data
+      address: 'Aditya Nagar, ADB Road, Surampalem - 533 437',
+      applicableAY: '2024-25',
+      ugPrograms: ['B. Tech in (Computer Science and Engineering)'],
+      minorDegrees: [
+        'Civil Engineering', 'Electrical and Electronics Engineering',
+        'Mechanical Engineering', 'Electronics and Communication Engineering',
+        'Petroleum Technology', 'Mining Engineering', 'Agricultural Engineering',
+        'Entrepreneurship Development and Incubation'
+      ].map((name, i) => ({ name, order: i + 1 })),
+      minorStreams: [
+        { name: 'Network Security' },
+        { name: 'Machine Intelligence' },
+        { name: 'Data Engineering' },
+        { name: 'Mobile Application Development' },
+        { name: 'Cyber Security industry integrated Program', note: '- L&T' },
+        { name: 'Agile Methodology with DevOps Programming integrated Program', note: '- L&T' },
+        { name: 'Cloud Infrastructure', note: '(Certification Programs - CISCO, Red hat, Oracle, AWS, Google & Microsoft)' },
+        { name: 'Customer Relationship Management', note: '(Certification Programs - PEGA, Oracle, Microsoft & Salesforce)' }
+      ].map((stream, i) => ({ ...stream, order: i + 1 })),
+      creditDivision: [
+        { code: 'MCC', name: 'Major Core Courses (MCC)', ugc: '80', credits: 81, order: 1 },
+        { code: 'MSC/UEC', name: 'Minor Stream Courses (MSC)\n(or)\nUniversity Open Elective Courses (UEC)', ugc: '32', credits: 32, order: 2 },
+        { code: 'MDC', name: 'Multidisciplinary Courses (MDC)', ugc: '9', credits: 9, order: 3 },
+        { code: 'AEC', name: 'Ability Enhancement Courses (AEC)', ugc: '8', credits: 7, order: 4 },
+        { code: 'SEC', name: 'Skill Enhancement Courses (SEC)', ugc: '9', credits: 9, order: 5 },
+        { code: 'VAC', name: 'Value Added Courses (VAC)', ugc: '6-8', credits: 6, order: 6 },
+        { code: 'SI', name: 'Summer Internships (SI)', ugc: '2-4', credits: 4, order: 7 },
+        { code: 'PROJ', name: 'Full Semester Internship (PROJ)', ugc: '12', credits: 12, order: 8 },
+        { code: 'MC', name: 'Mandatory Courses (MC)', ugc: '-', credits: 0, order: 9 }
+      ]
     });
 
     // 2. Create Department
@@ -90,17 +121,22 @@ const seedDatabase = async () => {
 
     // 4. Create Course Categories
     console.log('[Seed] Seeding Course Categories...');
+    // R24 template categories (order/UGC/credits per Credit Division page).
+    // NOTE: there is no seed_curriculum_r24.js in this copy; course-level R24
+    // values verified from the template (e.g. Applied Chemistry 241CH002
+    // L2 T0 P1 C3, Artificial Intelligence 241AI002 L2 T0 P1 C3, prereq DAP)
+    // are encoded in utils/curriculumBookHtml.js buildSampleCurriculumBookData().
     const categories = [
-      { code: 'BSC', name: 'Basic Science Courses' },
-      { code: 'ESC', name: 'Engineering Science Courses' },
-      { code: 'HSMC', name: 'Humanities and Social Sciences' },
-      { code: 'PCC', name: 'Professional Core Courses' },
-      { code: 'PEC', name: 'Professional Elective Courses' },
-      { code: 'OEC', name: 'Open Elective Courses' },
-      { code: 'PROJ', name: 'Project Work / Internship' },
-      { code: 'MC', name: 'Mandatory Courses' },
-      { code: 'SEC', name: 'Skill Enhancement Courses' },
-      { code: 'VAC', name: 'Value Added Courses' }
+      { code: 'MCC', name: 'Major Core Courses (MCC)', ugc: '80', credits: 81, order: 1 },
+      { code: 'MSC', name: 'Minor Stream Courses (MSC)', ugc: '32', credits: 32, order: 2 },
+      { code: 'UEC', name: 'University Open Elective Courses (UEC)', ugc: '32', credits: 32, order: 2 },
+      { code: 'MDC', name: 'Multidisciplinary Courses (MDC)', ugc: '9', credits: 9, order: 3 },
+      { code: 'AEC', name: 'Ability Enhancement Courses (AEC)', ugc: '8', credits: 7, order: 4 },
+      { code: 'SEC', name: 'Skill Enhancement Courses (SEC)', ugc: '9', credits: 9, order: 5 },
+      { code: 'VAC', name: 'Value Added Courses (VAC)', ugc: '6-8', credits: 6, order: 6 },
+      { code: 'SI', name: 'Summer Internships (SI)', ugc: '2-4', credits: 4, order: 7 },
+      { code: 'PROJ', name: 'Full Semester Internship (PROJ)', ugc: '12', credits: 12, order: 8 },
+      { code: 'MC', name: 'Mandatory Courses (MC)', ugc: '-', credits: 0, order: 9 }
     ];
     await CourseCategory.create(categories);
 
