@@ -10,6 +10,7 @@ const MinorStreamSchema = new mongoose.Schema({
   regulationId: { type: mongoose.Schema.Types.ObjectId, ref: 'Regulation', required: true },
   minorDegreeId: { type: mongoose.Schema.Types.ObjectId, ref: 'MinorDegree' },
   displayOrder: { type: Number, default: 0 },
+  note: { type: String, default: '' }, // e.g. "industry integrated Program- L&T", certification note
   syllabus: { type: String, default: '' },
   coPoMapping: { type: Object, default: {} },
   courses: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Course' }],

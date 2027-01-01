@@ -4,7 +4,8 @@ const CourseCategorySchema = new mongoose.Schema({
   code: { type: String, required: true }, // e.g., 'MCC'
   name: { type: String, required: true },               // e.g., 'Major Core Courses (MCC)'
   ugc: { type: String, default: '-' },                  // e.g., '80'
-  order: { type: Number, default: 0 },                  // For custom sorting
+  order: { type: Number, default: 0 },                  // Curated template order
+  credits: { type: Number, default: null },             // Program credits for credit-division row (optional)
   regulationId: { type: mongoose.Schema.Types.ObjectId, ref: 'Regulation', default: null }, // null = global/shared
 }, { timestamps: true });
 

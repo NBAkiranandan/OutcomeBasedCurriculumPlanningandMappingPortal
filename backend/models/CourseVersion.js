@@ -8,6 +8,9 @@ const SyllabusUnitSchema = new mongoose.Schema({
   title: { type: String, default: '' },
   description: { type: String, default: '' },
   topics: [{ type: String }],
+  topicsText: { type: String, default: '' }, // template topic paragraph (alternative to topics[])
+  practice: [{ type: String }],              // template "Practice:" numbered list for this unit
+  order: { type: Number, default: 0 },
   outcomes: { type: String, default: '' },
   hours: { type: Number, default: 0 },
   lastUpdated: { type: Date, default: Date.now }
@@ -23,14 +26,16 @@ const TextbookSchema = new mongoose.Schema({
   title: { type: String, required: true },
   author: { type: String, default: '' },
   publisher: { type: String, default: '' },
-  edition: { type: String, default: '' }
+  edition: { type: String, default: '' },
+  isbn: { type: String, default: '' }
 }, { _id: false });
 
 const ReferenceMaterialSchema = new mongoose.Schema({
   title: { type: String, required: true },
   author: { type: String, default: '' },
   publisher: { type: String, default: '' },
-  edition: { type: String, default: '' }
+  edition: { type: String, default: '' },
+  isbn: { type: String, default: '' }
 }, { _id: false });
 
 const OnlineResourceSchema = new mongoose.Schema({
@@ -114,8 +119,8 @@ const CourseVersionSchema = new mongoose.Schema({
   onlineResources: [OnlineResourceSchema],
   
   cieSee: {
-    cieMaxMarks: { type: Number, default: 40 },
-    seeMaxMarks: { type: Number, default: 60 },
+    cieMaxMarks: { type: Number, default: 50 },
+    seeMaxMarks: { type: Number, default: 50 }, // 0 = no SEE (CIE 100 / - / 100)
     cieBreakup: { type: String },
     seeBreakup: { type: String },
     midExams: { type: Number, default: 0 },
@@ -141,6 +146,25 @@ const CourseVersionSchema = new mongoose.Schema({
     type: Boolean, 
     default: true 
   },
+
+  // ── Ditto-template fields (all optional/additive; old records unaffected) ──
+  commonTo: [{ type: String }],              // "(Common to CSE, IT, AIML & CSE (DS))"
+  prerequisiteShortCode: { type: String, default: '' }, // e.g. "PPSC", "DAP", "-"
+  offeredTo: [{ type: String }],             // UEC "Offered to Programs" column
+  uecTheme: { type: String, default: '' },   // e.g. "AI & ML", "Sustainability"
+  abbreviation: { type: String, default: '' }, // legend short code (falls back to Course.keyword)
+  totalHours: { type: Number, default: null }, // semester table; derived L+T+2P when unset
+  practice: [{ type: String }],              // Practice-only (lab) course experiments
+  additionalPractice: [{ type: String }],    // template "Additional Practice:" list
+  minorStreamMembership: [{                  // minor-stream membership + curated order
+    streamCode: { type: String }, streamName: { type: String },
+    order: { type: Number, default: 0 }
+  }],
+  order: { type: Number, default: 0 },           // general curated order
+  categoryOrder: { type: Number, default: 0 },   // within category table
+  semesterOrder: { type: Number, default: 0 },   // within semester table
+  syllabusOrder: { type: Number, default: 0 },   // course-page order in the book
+  streamOrder: { type: Number, default: 0 },     // within minor-stream table
 
   comments: { type: String, default: '' }, // Review/Return comments from HOD/Admin
   isDeleted: { type: Boolean, default: false },

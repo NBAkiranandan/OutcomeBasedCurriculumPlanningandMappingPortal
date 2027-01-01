@@ -28,7 +28,7 @@ export default defineConfig(({ mode }) => ({
       output: {
         // Split large vendor chunks for better caching
         manualChunks: {
-          vendor: ['react', 'react-dom', 'react-router-dom'],
+          vendor: ['react', 'react-dom'],
           charts: ['recharts'],
           editor: [
             '@tiptap/react',
@@ -37,8 +37,6 @@ export default defineConfig(({ mode }) => ({
             '@tiptap/extension-text-align',
             '@tiptap/extension-underline',
           ],
-          table: ['@tanstack/react-table'],
-          query: ['@tanstack/react-query'],
         },
       },
     },
